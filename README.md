@@ -54,12 +54,13 @@ apoie@pix.joseli.to
 A página é um único HTML estático, sem rastreadores nem JavaScript externo. *The page is a single static HTML file, with no trackers and no external JavaScript.*
 
 - `template.html`: a página, com os marcadores que o build preenche. *The page, with the placeholders the build fills in.*
-- `build.py` (precisa de [uv](https://docs.astral.sh/uv/)): gera `site/index.html`, monta o BR Code estático (EMV, sem valor), confere o CRC16, embute o QR em SVG e fixa os scripts inline na CSP por hash. *Renders `site/index.html`: builds the static BR Code (EMV, no amount), checks its CRC16, inlines the QR as SVG and pins the inline scripts in the CSP by hash.*
+- `obrigado.html`: a página de agradecimento em `/obrigado`, para onde o link do Mercado Pago volta. *The thank-you page at `/obrigado`, where the Mercado Pago link returns to.*
+- `build.py` (precisa de [uv](https://docs.astral.sh/uv/)): gera `site/index.html` e `site/obrigado.html`, monta o BR Code estático (EMV, sem valor), confere o CRC16, embute o QR em SVG e fixa os scripts inline na CSP por hash. *Renders `site/index.html` and `site/obrigado.html`, builds the static BR Code (EMV, no amount), checks its CRC16, inlines the QR as SVG and pins the inline scripts in the CSP by hash.*
 - `scripts/build-social.sh`: gera a prévia de link `site/og.png` com o Chrome. *Renders the link preview `site/og.png` with Chrome.*
 - `bin/deploy`: publica `site/` como o Cloudflare Worker em `pix.joseli.to/*`, com os cabeçalhos de `site/_headers`. Roda sozinho pelo GitHub Actions a cada push na `main`. *Publishes `site/` as the Cloudflare Worker on `pix.joseli.to/*`, with the headers from `site/_headers`. GitHub Actions runs it on every push to `main`.*
 
 ```sh
-./build.py                                   # gera site/index.html · renders site/index.html
+./build.py                                   # gera as páginas em site/ · renders the pages in site/
 CLOUDFLARE_API_TOKEN=... ./bin/deploy        # publica · deploys
 ```
 

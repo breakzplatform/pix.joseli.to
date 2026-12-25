@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["segno==1.6.6"]
 # ///
-"""Render site/index.html from template.html.
+"""Render site/index.html from template.html and site/obrigado.html from obrigado.html.
 
 Builds the static Pix BR Code ("copia e cola") payload, checks its CRC16,
 and inlines a QR code as SVG so the page needs no JavaScript to show it.
@@ -25,6 +25,8 @@ MERCHANT_CITY = "Recife"
 ROOT = Path(__file__).parent
 TEMPLATE = ROOT / "template.html"
 OUTPUT = ROOT / "site" / "index.html"
+THANKS_TEMPLATE = ROOT / "obrigado.html"
+THANKS_OUTPUT = ROOT / "site" / "obrigado.html"
 OG_QR = ROOT / "scripts" / "og-qr.svg"
 # Pix symbol + logotype, monochrome (fill="currentColor"), traced from the
 # vector artwork in the Banco Central "Manual de Uso da Marca Pix" v1.6, p. 6.
@@ -147,6 +149,9 @@ def main() -> None:
         raise SystemExit(f"unreplaced placeholders: {leftover}")
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(rendered, encoding="utf-8")
+    thanks = THANKS_TEMPLATE.read_text(encoding="utf-8")
+    thanks = thanks.replace("{{SCRIPT_HASHES}}", script_hashes(thanks))
+    THANKS_OUTPUT.write_text(thanks, encoding="utf-8")
     OG_QR.parent.mkdir(exist_ok=True)
     OG_QR.write_text(og_qr_svg(payload) + "\n", encoding="utf-8")
     print(payload)

@@ -6,9 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-3YGBooAVS9yKkamDY+8B19qXVvxISGVYTeKhdkVoBmE=' 'sha256-XV3EuSxtKq/OUPIR5LsnG8kxXF4vGtGdY1tgUqZnGu8='; font-src https://static.joseli.to; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Apoie via Pix · Joselito</title>
-  <meta name="description" content="Apoie o trabalho do Joselito com Pix, Buy Me a Coffee ou GitHub Sponsors.">
+  <meta name="description" content="Apoie o trabalho do Joselito com Pix, Mercado Pago, Buy Me a Coffee ou GitHub Sponsors.">
   <meta property="og:title" content="Apoie via Pix · Joselito">
-  <meta property="og:description" content="Pix, Buy Me a Coffee ou GitHub Sponsors.">
+  <meta property="og:description" content="Pix, Mercado Pago, Buy Me a Coffee ou GitHub Sponsors.">
   <meta property="og:url" content="https://pix.joseli.to/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="pix.joseli.to — apoie via Pix, com o QR code Pix da página">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apoie via Pix · Joselito">
-  <meta name="twitter:description" content="Pix, Buy Me a Coffee ou GitHub Sponsors.">
+  <meta name="twitter:description" content="Pix, Mercado Pago, Buy Me a Coffee ou GitHub Sponsors.">
   <meta name="twitter:image" content="https://pix.joseli.to/og.png">
   <link rel="canonical" href="https://pix.joseli.to/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2332BCAD'/%3E%3Cpath d='M8 3l5 5-5 5-5-5z' fill='%23fff'/%3E%3C/svg%3E">
@@ -58,6 +58,8 @@
       --on-sponsors: #000000;
       --ink-yellow: #FFD500;
       --on-yellow: #000000;
+      --ink-mercadopago: #00B1EA;
+      --on-mercadopago: #000000;
       --status-ok: #1B5E20;
       --on-ok: #FFFFFF;
       --status-error: #9E1200;
@@ -84,6 +86,8 @@
       --on-sponsors: #000000;
       --ink-yellow: #AD9000;
       --on-yellow: #000000;
+      --ink-mercadopago: #0087A8;
+      --on-mercadopago: #000000;
       --status-ok: #44A55E;
       --on-ok: #000000;
       --status-error: #D37B69;
@@ -110,6 +114,8 @@
       --on-sponsors: #000000;
       --ink-yellow: #FFD54A;
       --on-yellow: #000000;
+      --ink-mercadopago: #D89A18;
+      --on-mercadopago: #000000;
       --status-ok: #FFB000;
       --on-ok: #000000;
       --status-error: #FF6A00;
@@ -237,6 +243,7 @@
 
     .others { display: grid; gap: 18px; }
     a.btn-sponsors, a.btn-sponsors:visited { background: var(--ink-sponsors); color: var(--on-sponsors); border-color: var(--ink-sponsors); }
+    a.btn-mercadopago, a.btn-mercadopago:visited { background: var(--ink-mercadopago); color: var(--on-mercadopago); border-color: var(--ink-mercadopago); }
     a.btn-coffee, a.btn-coffee:visited { background: var(--ink-yellow); color: var(--on-yellow); border-color: var(--ink-yellow); }
     .others .btn { width: 100%; min-height: 52px; font-size: 17px; }
 
@@ -317,6 +324,7 @@
       <section class="panel cast" aria-labelledby="others-title">
         <h2 id="others-title">Outras formas</h2>
         <div class="panel-body others">
+          <a class="btn btn-mercadopago cast press" href="https://link.mercadopago.com.br/breakzplatform" target="_blank" rel="noopener">Mercado Pago</a>
           <a class="btn btn-coffee cast press" href="https://buymeacoffee.com/joselito" rel="noopener">Buy Me a Coffee</a>
           <a class="btn btn-sponsors cast press" href="https://github.com/sponsors/breakzplatform" rel="noopener">GitHub Sponsors</a>
         </div>
